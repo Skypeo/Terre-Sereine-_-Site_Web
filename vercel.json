@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/services/house-of-peau.html",
+      "destination": "/services/dermalogica.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/nanoneedling.html",
+      "destination": "/services/luminfusion.html",
+      "permanent": true
+    }
+  ]
+}

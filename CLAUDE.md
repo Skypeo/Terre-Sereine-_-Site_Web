@@ -8,9 +8,9 @@ Issu d'une maquette one-page validée par le client (commit `4a1fb92`), désorma
 ## Services proposés (10 rituels)
 - **Headspa** (rituel capillaire japonais) → `/services/headspa.html`
 - **Hydra Face** (soin visage technologie hydrofacial Dermalogica) → `/services/hydra-face.html`
-- **Nanoneedling** (soin visage éclat, micro-pointes) → `/services/nanoneedling.html`
+- **Luminfusion** (soin visage éclat, nanoneedling) → `/services/luminfusion.html`
+- **Épilations** (visage et corps, à la carte ou en forfait) → `/services/epilations.html`
 - **Dermalogica** (soins visage manuels : Signature 30 min/1 h, Pro Bright/Calm/Clear/Firm) → `/services/dermalogica.html`
-- **House of Peau** (soins visage holistiques : Lift Elixir, Hydra Boost, Acné Solution, Sébum Control, Sensitive Skin) → `/services/house-of-peau.html`
 - **Maderothérapie** (soin corps Bioslimming) → `/services/maderotherapie.html`
 - **BioSlimming** (enveloppement minceur thermo-actif) → `/services/bioslimming.html`
 - **Drainage lymphatique** → `/services/drainage-lymphatique.html`
@@ -20,7 +20,6 @@ Issu d'une maquette one-page validée par le client (commit `4a1fb92`), désorma
 ## Marques partenaires (3 maisons)
 - **Dermalogica** (visage) — wordmark typographique caps letterspacé
 - **Bioslimming** (corps) — wordmark Playfair Display italic
-- **House of Peau** (visage & corps, soin holistique) — logo image (`assets/images/house-of-peau-logo.webp`) + photo soin (`assets/images/house-of-peau-soin.webp`) — confirmé par le client le 2026-04-30
 
 ## Stack
 HTML5 statique multipages + CSS externe + JS vanilla. Google Fonts (Playfair Display + Montserrat, 2 polices uniquement). Photos WebP locales + Unsplash.
@@ -50,9 +49,9 @@ Terre-Sereine/
 ├── services/
 │   ├── headspa.html
 │   ├── hydra-face.html
-│   ├── nanoneedling.html
+│   ├── luminfusion.html
+│   ├── epilations.html
 │   ├── dermalogica.html
-│   ├── house-of-peau.html
 │   ├── maderotherapie.html
 │   ├── bioslimming.html
 │   ├── drainage-lymphatique.html
@@ -78,11 +77,9 @@ Terre-Sereine/
     └── images/                     # WebP optimisés (compression ffmpeg+libwebp q80)
         ├── headspa-rituel-capillaire.webp
         ├── hydra-face.webp                        # soin Hydra Face (card + page service)
-        ├── nanoneedling.webp
+        ├── luminfusion.webp
         ├── dermalogica.webp                       # soin Dermalogica (card + page service)
         ├── dermalogica-soin-visage.webp           # produit Dermalogica (galerie + RDV home)
-        ├── house-of-peau-soin.webp                # soin House of Peau en cabine (card + page service)
-        ├── house-of-peau-logo.webp                # logo 3e marque partenaire
         ├── maderotherapie-outils-bois.webp
         ├── bioslimming.webp                       # enveloppement minceur (card + page service)
         ├── massage-pierres-chaudes.webp
@@ -138,6 +135,8 @@ Terre-Sereine/
     - **Cleanup JS** : sélecteur `circle:not(.center-dot)` simplifié en `circle` (le center-dot a été supprimé du SVG agate).
 
 27. **Mise à jour tarifs et contact** (2026-11-03) : e-mail remplacé partout ; Head Spa sans le soin à 100 € ; Soin Signature 1 h à 85 € ; Nanoneedling renommé Luminfusion à l'affichage (140 €, cure de 4 séances à 430 €, 1 h d'après Planity). L'URL `services/nanoneedling.html` et le fichier image gardent leur nom pour ne pas casser les liens.
+
+28. **Planity devient la référence** (2026-11-04, confirmé par la cliente) : durées, tarifs et horaires alignés sur Planity (lun-ven 10h-18h, sam 10h-17h). House of Peau retiré de la carte : page, marque et photos supprimées, ancienne URL redirigée vers Dermalogica par `vercel.json` (2 marques partenaires, la grille `marques-grid-3` n'est plus utilisée). Page Luminfusion renommée en `luminfusion.html`, ancienne URL redirigée. Ajout des Épilations et du Massage du dos. Cils et onglerie volontairement absents : ils sont proposés par des indépendantes, pas par la cliente. Photo de la page Épilations provisoire (`hero-soin-mains.webp`).
 
 ## Animations CSS partagées
 - `heroGlide` (46s linear infinite) : utilisé par `.hero::before` ET `.page-header::before`
