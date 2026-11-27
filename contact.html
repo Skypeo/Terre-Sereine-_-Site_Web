@@ -4,9 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact & rendez-vous — Terre Sereine, Woippy (Metz)</title>
-  <meta name="description"
-    content="Réservez chez Terre Sereine à Woippy (57140) : formulaire, téléphone, email, plan d'accès. À 5 min de Metz, du lundi au vendredi de 10h à 18h, le samedi de 10h à 17h.">
+  <title>Contact et rendez-vous · Terre Sereine, Woippy (Metz)</title>
+  <meta name="description" content="Réservez chez Terre Sereine à Woippy (57140) : téléphone, email, plan d'accès. À 5 min de Metz, du lundi au vendredi de 10h à 18h, le samedi de 10h à 17h.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#F0E3CD">
   <link rel="canonical" href="https://terre-sereine.fr/contact.html">
@@ -14,11 +13,15 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Terre Sereine">
-  <meta property="og:title" content="Contact & rendez-vous — Terre Sereine à Woippy">
+  <meta property="og:title" content="Contact & rendez-vous · Terre Sereine à Woippy">
   <meta property="og:description"
     content="Réservez votre rendez-vous chez Terre Sereine à Woippy : tél, email, formulaire, plan d'accès. Lundi à vendredi 10h–18h, samedi 10h–17h.">
   <meta property="og:url" content="https://terre-sereine.fr/contact.html">
-  <meta property="og:image" content="https://terre-sereine.fr/assets/logoTerreSereine-sansFond.png">
+  <meta property="og:image" content="https://terre-sereine.fr/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://terre-sereine.fr/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
@@ -34,42 +37,220 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact — Terre Sereine",
-    "url": "https://terre-sereine.fr/contact.html",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://terre-sereine.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://terre-sereine.fr/contact.html" }
-      ]
-    },
-    "mainEntity": {
-      "@type": "BeautySalon",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "BeautySalon",
+        "LocalBusiness"
+      ],
+      "@id": "https://terre-sereine.fr/#business",
       "name": "Terre Sereine",
+      "legalName": "TERRE SEREINE - MAISON DE BIEN-ÊTRE & DE BEAUTÉ",
+      "description": "Institut de beauté & spa à Woippy (57140), à deux pas de Metz. Soins du visage Dermalogica, massages signature, drainage lymphatique, sauna dôme infrarouge, maderothérapie. Maison de bien-être en Moselle, sur rendez-vous.",
+      "url": "https://terre-sereine.fr/",
+      "logo": "https://terre-sereine.fr/assets/logoTerreSereine-sansFond.png",
+      "image": [
+        "https://terre-sereine.fr/assets/og.jpg",
+        "https://terre-sereine.fr/assets/images/salon-institut.webp",
+        "https://terre-sereine.fr/assets/images/accueil-institut.webp",
+        "https://terre-sereine.fr/assets/images/cabine-soin.webp"
+      ],
       "telephone": "+33 6 69 17 47 14",
       "email": "terresereine57@gmail.com",
+      "priceRange": "€€",
+      "vatID": "FR72100513845",
+      "taxID": "100513845",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "5 Imp. du Saule",
         "addressLocality": "Woippy",
         "postalCode": "57140",
+        "addressRegion": "Moselle",
         "addressCountry": "FR"
       },
-      "openingHoursSpecification": [{
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-        "opens": "10:00",
-        "closes": "18:00"
-      }, {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "10:00",
-        "closes": "17:00"
-      }]
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "49.1470881",
+        "longitude": "6.1550850"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Chloé Boukhezer",
+          "jobTitle": "Fondatrice & gérante"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/terresereine.institut"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Headspa",
+            "url": "https://terre-sereine.fr/services/headspa.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Spray Tan · Bronzage sans UV",
+            "url": "https://terre-sereine.fr/services/spray-tan.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Luminfusion",
+            "url": "https://terre-sereine.fr/services/luminfusion.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Dermalogica · Soins visage experts",
+            "url": "https://terre-sereine.fr/services/dermalogica.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Maderothérapie Bioslimming",
+            "url": "https://terre-sereine.fr/services/maderotherapie.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "BioSlimming · Enveloppement minceur",
+            "url": "https://terre-sereine.fr/services/bioslimming.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Drainage lymphatique",
+            "url": "https://terre-sereine.fr/services/drainage-lymphatique.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Sauna dôme infrarouge",
+            "url": "https://terre-sereine.fr/services/sauna-dome.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Massage corps · Relâchement & apaisement",
+            "url": "https://terre-sereine.fr/services/massage-corps.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Épilations · Visage et corps",
+            "url": "https://terre-sereine.fr/services/epilations.html"
+          }
+        }
+      ],
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=5+Imp.+du+Saule+57140+Woippy",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Woippy"
+        },
+        {
+          "@type": "City",
+          "name": "Metz"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Moselle"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://terre-sereine.fr/#website",
+      "url": "https://terre-sereine.fr/",
+      "name": "Terre Sereine",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://terre-sereine.fr/#business"
+      }
+    },
+    {
+      "@type": "ContactPage",
+      "name": "Contact et rendez-vous · Terre Sereine, Woippy (Metz)",
+      "url": "https://terre-sereine.fr/contact.html",
+      "mainEntity": {
+        "@id": "https://terre-sereine.fr/#business"
+      },
+      "@id": "https://terre-sereine.fr/contact.html#webpage",
+      "description": "Réservez chez Terre Sereine à Woippy (57140) : téléphone, email, plan d'accès. À 5 min de Metz, du lundi au vendredi de 10h à 18h, le samedi de 10h à 17h.",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://terre-sereine.fr/#website"
+      },
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://terre-sereine.fr/contact.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://terre-sereine.fr/contact.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://terre-sereine.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://terre-sereine.fr/contact.html"
+        }
+      ]
     }
-  }
+  ]
+}
   </script>
 </head>
 
@@ -80,12 +261,12 @@
     <div class="site-loader-col">
       <div class="site-loader-rond"><img src="assets/loader/logo-round.webp" alt="" width="440" height="440" fetchpriority="high">
       </div>
-      <div class="site-loader-text"><img src="assets/loader/logo-text.webp" alt="Terre Sereine — Maison de Bien-être &amp; de Beauté" width="1200" height="472" fetchpriority="high"></div>
+      <div class="site-loader-text"><img src="assets/loader/logo-text.webp" alt="Terre Sereine, Maison de Bien-être &amp; de Beauté" width="1200" height="472" fetchpriority="high"></div>
     </div>
   </div>
 
   <header class="header" id="header">
-    <a href="/" class="brand" aria-label="Terre Sereine — Accueil">
+    <a href="/" class="brand" aria-label="Terre Sereine, accueil">
       <div class="brand-mark"><img src="assets/logoTerreSereine-sansFond.png" alt="Terre Sereine" width="56"
           height="56"></div>
     </a>
@@ -136,7 +317,7 @@
       <div class="mobile-brand">
         <img src="assets/logoTerreSereine-sansFond.png" alt="" width="54" height="54">
         <div class="mobile-brand-meta">
-          <span class="eyebrow">— Maison de bien-être</span>
+          <span class="eyebrow"><span class="trait" aria-hidden="true"></span>Maison de bien-être</span>
           <span class="mobile-brand-name">Terre Sereine</span>
         </div>
       </div>
@@ -208,7 +389,7 @@
 
   <header class="page-header" data-watermark="CONTACT · CONTACT · CONTACT · CONTACT · ">
     <div class="page-header-inner">
-      <span class="eyebrow">— Nous écrire</span>
+      <span class="eyebrow"><span class="trait" aria-hidden="true"></span>Nous écrire</span>
       <h1>Parlez-nous de vous</span></h1>
       <p class="lede">Terre Sereine vous accueille à Woippy, aux portes de Metz, dans un espace intimiste dédié à votre
         bien-être.
@@ -233,12 +414,12 @@
         <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <!-- Web3Forms : champs cachés (clé injectée par web3forms-config.js + main.js) -->
           <input type="hidden" name="access_key" value="">
-          <input type="hidden" name="subject" value="Nouveau message — Terre Sereine">
+          <input type="hidden" name="subject" value="Nouveau message · Terre Sereine">
           <input type="hidden" name="from_name" value="Site Terre Sereine">
           <!-- Honeypot anti-spam (caché aux humains, rempli par les bots) -->
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
 
-          <span class="form-eyebrow">— Formulaire de contact</span>
+          <span class="form-eyebrow"><span class="trait" aria-hidden="true"></span>Formulaire de contact</span>
           <h2>Écrivez-nous<br>en <span class="i">quelques mots</span>.</h2>
           <p class="contact-form-sub">Tous les champs marqués d'un astérisque sont obligatoires.</p>
 
@@ -262,7 +443,7 @@
             <div class="form-row full">
               <label for="service">Soin souhaité</label>
               <select id="service" name="service">
-                <option value="">— Au choix —</option>
+                <option value="">Au choix</option>
                 <option value="headspa">Headspa · rituel capillaire</option>
                 <option value="spray-tan">Spray Tan · bronzage sans UV</option>
                 <option value="luminfusion">Luminfusion · soin visage éclat</option>
@@ -304,7 +485,7 @@
 
       <!-- === ASIDE INFOS === -->
       <aside class="contact-aside">
-        <span class="eyebrow">— Coordonnées</span>
+        <span class="eyebrow"><span class="trait" aria-hidden="true"></span>Coordonnées</span>
         <h2>Venir nous<br><span class="i">rencontrer</span>.</h2>
         <p class="contact-aside-lede">L'institut est ouvert sur rendez-vous, du lundi au samedi.</p>
 
@@ -323,7 +504,7 @@
           </div>
           <div class="contact-block">
             <dt>Horaires</dt>
-            <dd>Lundi — Vendredi · 10h à 18h<br>Samedi · 10h à 17h, sur rendez-vous</dd>
+            <dd>Lundi au vendredi · 10h à 18h<br>Samedi · 10h à 17h, sur rendez-vous</dd>
           </div>
           <div class="contact-block">
             <dt>Réserver</dt>
@@ -335,7 +516,7 @@
         <div class="contact-map">
           <iframe
             src="https://www.openstreetmap.org/export/embed.html?bbox=6.1480%2C49.1440%2C6.1620%2C49.1505&amp;layer=mapnik&amp;marker=49.1470881%2C6.1550850"
-            title="Plan d'accès à Terre Sereine — 5 Imp. du Saule, 57140 Woippy" loading="lazy"
+            title="Plan d'accès à Terre Sereine, 5 Imp. du Saule, 57140 Woippy" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <p class="contact-map-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=5+Imp.+du+Saule+57140+Woippy" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps →</a></p>
@@ -348,11 +529,11 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="brand-mark"><img src="assets/logoTerreSereine-sansFond.png" alt="" width="52" height="52"></div>
-        <h4>Terre Sereine</h4>
+        <p class="footer-title">Terre Sereine</p>
         <p>Maison de bien-être &amp; de beauté. Woippy, Moselle.</p>
       </div>
       <div class="footer-col">
-        <h5>Rituels</h5>
+        <p class="footer-heading">Rituels</p>
         <ul>
           <li><a href="services/headspa.html">Head Spa</a></li>
           <li><a href="services/spray-tan.html">Spray Tan</a></li>
@@ -367,7 +548,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Maison</h5>
+        <p class="footer-heading">Maison</p>
         <ul>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="services.html">Services</a></li>
@@ -376,18 +557,18 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Contact</h5>
+        <p class="footer-heading">Contact</p>
         <ul>
           <li><a href="https://www.google.com/maps/search/?api=1&query=5+Imp.+du+Saule+57140+Woippy" target="_blank" rel="noopener noreferrer"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>5 Imp. du Saule · 57140 Woippy</span></a></li>
           <li><a href="tel:+33669174714"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>+33 6 69 17 47 14</span></a></li>
           <li><a href="mailto:terresereine57@gmail.com"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg><span>terresereine57@gmail.com</span></a></li>
           <li><a href="https://www.instagram.com/terresereine.institut?igsh=MWg4NzFudWt6dDd4eQ==" target="_blank" rel="noopener noreferrer"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.7" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
-          <li class="footer-hours-item"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lun — Ven · 10h — 18h<br>Sam · 10h — 17h</span></li>
+          <li class="footer-hours-item"><svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lun au ven · 10h à 18h<br>Sam · 10h à 17h</span></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Terre Sereine — Tous droits réservés · Woippy · Moselle · France</span>
+      <span>© 2026 Terre Sereine · Tous droits réservés · Woippy · Moselle · France</span>
       <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de
           confidentialité</a></span>
     </div>

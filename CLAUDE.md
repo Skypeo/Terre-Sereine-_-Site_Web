@@ -140,6 +140,8 @@ Terre-Sereine/
 
 29. **Vraies photos de l'institut** (2026-11-05, fournies par la cliente) : `accueil-institut`, `salon-institut` (+ `-portrait`), `cabine-soin` (+ `-portrait`), `cabine-head-spa`, `cabine-bioslimming`, `meuble-dermalogica`. Elles remplacent les images Unsplash présentées comme le lieu (accueil, cabine, atelier capillaire, huiles, CTA accueil et À propos), la photo provisoire d'Épilations et la photo basse résolution de la page BioSlimming. `meuble-dermalogica` est recadrée exprès : l'étagère voisine montre des produits House of Peau, retirés de la carte.
 
+30. **Passe SEO / IA** (2026-11-27) : un seul graphe JSON-LD par page (entité `#business` unique, `WebSite`, page typée avec `dateModified`, fil d'Ariane `BreadcrumbList`, `Service` relié à l'entité par `@id`) ; `llms.txt` à la racine ; `robots.txt` ne bloque plus CSS et JS ; `www` redirigé vers le domaine nu et en-têtes de sécurité dans `vercel.json` (pas de CSP, à tester avant) ; image de partage `assets/og.jpg` (1200×630, photo du salon) ; titres raccourcis et sans tiret cadratin, tirets du texte visible remplacés, celui des sur-titres devenu un filet CSS (`.trait`) ; titres du pied de page en `<p>` (hiérarchie sans saut) ; « Les bienfaits » devient une question par soin ; pages légales (noindex) retirées du sitemap. Fondatrice déclarée : Chloé seule, comme le texte visible.
+
 ## Animations CSS partagées
 - `heroGlide` (46s linear infinite) : utilisé par `.hero::before` ET `.page-header::before`
 - `liveBlink`, `navPulse`, `spinBadge` : pulsations diverses (hero badge, nav CTA, RDV badge)
