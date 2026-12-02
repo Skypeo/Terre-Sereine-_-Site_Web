@@ -116,32 +116,17 @@
     });
   }
 
-  // Formulaire de contact : envoi via Web3Forms (clé dans web3forms-config.js, gitignored)
+  // Formulaire de contact : envoi par la fonction Vercel /api/contact (Resend)
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     const successBox = document.getElementById('form-success');
     const errorBox = document.getElementById('form-error');
     const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const accessKeyInput = contactForm.querySelector('input[name="access_key"]');
-
-    // Injection de la clé Web3Forms (depuis window.WEB3FORMS_KEY)
-    if (accessKeyInput && typeof window.WEB3FORMS_KEY === 'string') {
-      accessKeyInput.value = window.WEB3FORMS_KEY;
-    }
 
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (errorBox) errorBox.hidden = true;
       if (successBox) successBox.classList.remove('show');
-
-      // Garde-fou : si la clé n'est pas chargée, on bloque
-      if (!accessKeyInput || !accessKeyInput.value) {
-        if (errorBox) {
-          errorBox.hidden = false;
-          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        return;
-      }
 
       const originalLabel = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
@@ -164,8 +149,6 @@
             successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
           contactForm.reset();
-          // Re-injection de la clé après reset (les hidden inputs perdent leur valeur)
-          if (accessKeyInput) accessKeyInput.value = window.WEB3FORMS_KEY;
         } else {
           throw new Error(data.message || 'Submission failed');
         }

@@ -411,9 +411,8 @@
 
       <!-- === FORMULAIRE === -->
       <div>
-        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <!-- Web3Forms : champs cachés (clé injectée par web3forms-config.js + main.js) -->
-          <input type="hidden" name="access_key" value="">
+        <form class="contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
+          <!-- Envoi par la fonction Vercel api/contact.mjs (Resend) ; botcheck = pot de miel -->
           <input type="hidden" name="subject" value="Nouveau message · Terre Sereine">
           <input type="hidden" name="from_name" value="Site Terre Sereine">
           <!-- Honeypot anti-spam (caché aux humains, rempli par les bots) -->
@@ -574,7 +573,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/web3forms-config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 

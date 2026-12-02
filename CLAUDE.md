@@ -95,7 +95,7 @@ Terre-Sereine/
 - **Toutes les pages ont :** SEO complet (title, description, canonical, OG, Twitter), favicon, JSON-LD adapté (BeautySalon / Service / AboutPage / ContactPage / ImageGallery), breadcrumb, agate de retour-en-haut, menu burger mobile.
 - **Photos locales en WebP uniquement** (pas de fallback JPEG, le format est supporté à 97%+ et les Unsplash gardent leur format d'origine).
 - **Pas de tracking par défaut** : pas de Google Analytics, pas de Meta Pixel. À ajouter avec consentement RGPD si besoin.
-- **Formulaire de contact** : branché sur **Web3Forms** (`https://api.web3forms.com/submit`) via `fetch()`. Clé d'accès dans `assets/js/web3forms-config.js` (gitignored). Template `web3forms-config.example.js` committé. Submit AJAX → affiche `#form-success` ou `#form-error` (lien mailto fallback). Honeypot `botcheck` anti-spam. **À faire avant prod : restreindre la clé au domaine `terre-sereine.fr` dans le dashboard Web3Forms** — la clé est publique côté client, c'est le domain-binding qui sécurise.
+- **Formulaire de contact** : depuis le 02/12/2026, fonction Vercel `api/contact.mjs` vers Resend (variables RESEND_API_KEY, FORM_FROM, FORM_TO = terresereine57@gmail.com sur le projet Vercel `terre-sereine-site-web`), à la place de Web3Forms, dont la clé (fichier gitignored) n'était jamais partie en production : le formulaire affichait toujours l'erreur. Submit AJAX (réponse JSON) → `#form-success` ou `#form-error`. Pot de miel `botcheck`, filtre anti-robots du gabarit site client.
 
 ## Décisions importantes prises depuis la maquette
 
@@ -156,7 +156,7 @@ Terre-Sereine/
 - ~~Email réel~~ ✅ `terresereine57@gmail.com` (2026-11-03, demande de la cliente). Téléphone confirmé : `+33 6 69 17 47 14` (mobile Claudia).
 - ~~Instagram~~ ✅ branché (`https://www.instagram.com/terresereine.institut`). Facebook retiré du site (pas de présence Meta).
 - ~~Tarifs des rituels~~ ✅ intégrés (2026-05-06). BioSlimming reste sans tarif explicite (à clarifier avec le client si différent du remodelage corps). Le dossier `assets/tarifs/` (screenshots client, 9 MB) a été supprimé une fois les tarifs intégrés.
-- ~~Backend du formulaire de contact~~ ✅ branché sur Web3Forms (clé dans `web3forms-config.js`, gitignored).
+- ~~Backend du formulaire de contact~~ ✅ fonction `api/contact.mjs` vers Resend (02/12/2026).
 
 ## Commandes utiles
 
