@@ -58,7 +58,14 @@ const MOTS_FR = /\b(je|nous|vous|le|la|les|des|du|pour|mon|ma|mes|est|une?|bonjo
 const DEMARCHAGE = /\b(telegram|whatsapp|seo|backlinks?|crypto|bitcoin|casino|loan|search index|google search|marketing digital|digital marketing|guest post|link building|1 million|50 000 messages)\b/i
 const LIEN = /(https?:\/\/|www\.|(?<![@\w.-])[a-z0-9-]{2,}\.(com|net|org|info|biz|io|co|xyz|live|pro|online|site|top|shop|store|ru|cn|in|us|uk|app|dev|ai)\b)/i
 
-export function motifRobot({ nom, prenom, email, message, commune }, hoteSite) {
+export function motifRobot({ nom, prenom, email, message, commune, telephone = '' }, hoteSite) {
+  // Deux robots releves le 14/12/2026 sur 78 demandes du parc client : ils
+  // passaient toutes les regles ci-dessous. Aucune vraie demande ne les declenche.
+  const chiffres = String(telephone).replace(/\D/g, '')
+  if (/(\d)\1{5,}/.test(chiffres)) return 'numero factice'
+  if (/^user$/i.test(String(nom).trim()) && !prenom) return 'nom generique'
+  if (/^(33|0033|0)61234\d{4}$/.test(chiffres) && String(message).length <= 120) return 'numero en serie 06 12 34'
+
   if (prenom && nom && prenom.toLowerCase() === nom.toLowerCase()) return 'prenom identique au nom'
   if (/(https?:|www\.|\.\w{2,}\/)/i.test(nom + ' ' + prenom + ' ' + commune)) return 'lien dans le nom ou la commune'
   if (/\d{5,}/.test(nom + prenom) || /[A-Z]{5,}\d{3,}/.test(commune)) return 'nom ou commune aleatoire'
@@ -171,7 +178,7 @@ export default {
     if (telephone && !telephoneValide(telephone)) return repondre(false, 'Numéro de téléphone invalide.', 400)
     if (!emailValide && !telephone) return repondre(false, 'Merci d\'indiquer un téléphone ou un e-mail.', 400)
 
-    const motif = motifRobot({ nom, prenom, email, message, commune }, hote)
+    const motif = motifRobot({ nom, prenom, email, message, commune, telephone }, hote)
     if (motif) {
       console.warn('contact: robot ecarte :', motif)
       return OK()
