@@ -4287,7 +4287,7 @@ a.rituel {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  animation: site-loader-sortie 0.35s ease 0.45s forwards;
+  animation: site-loader-sortie 0.3s ease 0.2s forwards;
 }
 
 @keyframes site-loader-sortie {
