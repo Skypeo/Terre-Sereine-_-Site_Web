@@ -1188,6 +1188,7 @@ h3 {
 }
 
 .hero-title {
+  text-wrap: balance;
   font-family: "Playfair Display", serif;
   font-size: clamp(48px, 10vw, 55px);
   line-height: 1.05;
@@ -4286,12 +4287,14 @@ a.rituel {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: opacity 0.55s ease;
+  animation: site-loader-sortie 0.35s ease 0.45s forwards;
 }
 
-.site-loader.is-hidden {
-  opacity: 0;
-  pointer-events: none;
+@keyframes site-loader-sortie {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .site-loader-col {
@@ -4511,4 +4514,51 @@ body.is-loading {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* === AVIS GOOGLE (accueil) === */
+.avis { padding: 110px 48px 120px; background: linear-gradient(180deg, var(--brown) 0%, #5a3e2a 100%); color: var(--cream); overflow: hidden; }
+.avis-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+.avis .eyebrow { color: var(--gold); display: inline-flex; align-items: center; gap: 10px; }
+.avis h2 { font-family: "Playfair Display", serif; font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.08; margin: 22px 0 18px; color: var(--cream); }
+.avis h2 .i { font-style: italic; color: var(--gold); }
+.avis-tete > p { max-width: 380px; margin-bottom: 32px; }
+.avis-widget { display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px; background: #fff; color: var(--brown); border-radius: var(--r-md); text-decoration: none; }
+.avis-widget-note { font-family: "Playfair Display", serif; font-size: 32px; line-height: 1; }
+.avis-widget-nb { display: block; font-size: 12.5px; margin-top: 4px; color: var(--ink); }
+.avis-etoiles { display: flex; gap: 2px; }
+.avis-cartes { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.avis-carte { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: var(--ivory); color: var(--ink); border-radius: var(--r-md); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.35); outline: 1px solid rgba(79, 53, 40, 0.08); }
+.avis-texte { margin-top: 14px; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.avis-carte details { margin-top: 14px; font-size: 13px; }
+.avis-carte summary { cursor: pointer; font-weight: 600; color: var(--gold-deep); }
+.avis-carte details p { margin-top: 8px; line-height: 1.6; }
+.avis-auteur { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; }
+.avis-ini { display: inline-flex; flex: none; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold-deep); color: #fff; font-size: 13px; font-weight: 600; }
+.avis-auteur strong { display: block; color: var(--brown); font-size: 14.5px; }
+.avis-auteur div span { font-size: 12.5px; }
+.avis-nav { display: none; }
+.est-pile { touch-action: pan-y; }
+.est-pile .avis-cartes { display: grid; gap: 0; padding-top: 52px; }
+.est-pile .avis-carte { grid-area: 1 / 1; transform-origin: 50% 0; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease; }
+.est-pile .avis-carte[data-pos="passe"] { opacity: 0; transform: translateY(24px); pointer-events: none; }
+.est-pile .avis-carte[data-pos="1"] { transform: translateY(-18px) scale(0.95); }
+.est-pile .avis-carte[data-pos="2"] { transform: translateY(-34px) scale(0.9); }
+.est-pile .avis-carte[data-pos="3"] { transform: translateY(-48px) scale(0.85); }
+.est-pile .avis-carte[data-pos="loin"] { opacity: 0; transform: translateY(-48px) scale(0.85); pointer-events: none; }
+.est-pile .avis-carte > * { transition: opacity 0.4s ease 0.15s; }
+.est-pile .avis-carte:not([data-pos="0"]) > * { opacity: 0; transition: opacity 0.3s ease; }
+.est-pile .avis-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; }
+.avis-fleche { display: inline-flex; flex: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: inherit; cursor: pointer; transition: background 0.2s; }
+.avis-fleche:hover { background: rgba(255, 255, 255, 0.26); }
+.avis-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.avis-point { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 99px; background: currentColor; color: inherit; opacity: 0.35; cursor: pointer; transition: opacity 0.3s; }
+.avis-point[aria-current="true"] { width: 22px; opacity: 0.95; }
+@media (max-width: 900px) {
+  .avis { padding: 80px 22px 90px; }
+  .avis-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .avis-carte { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .est-pile .avis-carte, .est-pile .avis-carte > * { transition: none; }
 }

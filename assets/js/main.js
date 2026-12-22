@@ -4,25 +4,13 @@
 (function () {
   'use strict';
 
-  // === LOADER : fade out au chargement (s'affiche sur chaque page) ===
+  // === LOADER : l'effacement est en CSS (site-loader-sortie), sans attendre images ni script ===
   const loader = document.getElementById('siteLoader');
+  document.body.classList.remove('is-loading');
   if (loader) {
-    const minDuration = 300;
-    const start = performance.now();
-    const hide = () => {
-      const elapsed = performance.now() - start;
-      const wait = Math.max(0, minDuration - elapsed);
-      setTimeout(() => {
-        loader.classList.add('is-hidden');
-        document.body.classList.remove('is-loading');
-        loader.addEventListener('transitionend', () => loader.remove(), { once: true });
-      }, wait);
-    };
-    if (document.readyState === 'complete') {
-      hide();
-    } else {
-      window.addEventListener('load', hide, { once: true });
-    }
+    const retirer = () => loader.remove();
+    loader.addEventListener('animationend', (e) => { if (e.target === loader) retirer(); });
+    setTimeout(retirer, 1500);
   }
 
   const header = document.getElementById('header');
@@ -216,4 +204,48 @@
 
     items.forEach(el => observer.observe(el));
   }
+
+  // === AVIS : pile de cartes (sans JS, une simple liste) ===
+  document.querySelectorAll('[data-avis-pile]').forEach((pile) => {
+    const cartes = [...pile.querySelectorAll('.avis-carte')];
+    const points = [...pile.querySelectorAll('[data-aller]')];
+    const n = cartes.length;
+    if (n < 2) return;
+    pile.classList.add('est-pile');
+    let actif = 0, pause = false, visible = false, x0 = null;
+    const peindre = () => {
+      cartes.forEach((c, i) => {
+        const d = (i - actif + n) % n;
+        c.dataset.pos = d === 0 ? '0' : d === n - 1 && n > 2 ? 'passe' : d > 3 ? 'loin' : String(d);
+        c.style.zIndex = String(n - d);
+        c.toggleAttribute('inert', d !== 0);
+      });
+      points.forEach((p, i) => p.setAttribute('aria-current', String(i === actif)));
+    };
+    const aller = (i) => { actif = (i + n) % n; peindre(); };
+    pile.querySelector('[data-prec]').addEventListener('click', () => aller(actif - 1));
+    pile.querySelector('[data-suiv]').addEventListener('click', () => aller(actif + 1));
+    points.forEach((p) => p.addEventListener('click', () => aller(Number(p.dataset.aller))));
+    pile.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') aller(actif - 1);
+      if (e.key === 'ArrowRight') aller(actif + 1);
+    });
+    pile.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    pile.addEventListener('pointercancel', () => { x0 = null; });
+    pile.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) aller(actif + (dx < 0 ? 1 : -1));
+    });
+    pile.addEventListener('mouseenter', () => { pause = true; });
+    pile.addEventListener('mouseleave', () => { pause = false; });
+    pile.addEventListener('focusin', () => { pause = true; });
+    pile.addEventListener('focusout', () => { pause = false; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(pile);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!pause && visible && !document.hidden) aller(actif + 1); }, 7000);
+    }
+    peindre();
+  });
 })();
