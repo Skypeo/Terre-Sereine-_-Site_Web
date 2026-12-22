@@ -2920,6 +2920,12 @@ a.rituel {
   color: var(--brown);
 }
 
+.prose p a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-deep);
+  text-underline-offset: 4px;
+}
+
 .prose .frau-i {
   font-family: "Playfair Display", serif;
   font-style: italic;
